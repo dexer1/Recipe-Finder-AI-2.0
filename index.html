@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder AI - Find Your Perfect Recipe</title>
+    <meta name="description"
+        content="Discover delicious recipes based on ingredients you have. AI-powered recipe finder with nutritional information.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="w-full relative overflow-hidden"
+        style="background: linear-gradient(135deg, hsl(260, 50%, 12%) 0%, hsl(280, 45%, 18%) 100%); border-bottom: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);">
+        <div class="container mx-auto px-6 py-5 flex items-center justify-between relative z-10">
+            <div class="flex items-center space-x-3">
+                <!-- Enhanced SVG Icon -->
+                <div class="relative">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-500 rounded-xl blur-md opacity-50">
+                    </div>
+                    <div class="relative bg-gradient-to-br from-blue-500 to-purple-600 p-2 rounded-xl">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                            </path>
+                        </svg>
+                    </div>
+                </div>
+                <span class="text-2xl font-bold"
+                    style="font-family: 'Outfit', sans-serif; background: linear-gradient(135deg, hsl(200, 95%, 65%) 0%, hsl(280, 85%, 70%) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.5px;">Recipe
+                    Finder AI</span>
+            </div>
+            <span class="text-sm hidden sm:block" style="color: hsl(0, 0%, 70%); font-weight: 500;">✨ Find your perfect
+                recipe</span>
+        </div>
+        <!-- Decorative gradient line -->
+        <div class="absolute bottom-0 left-0 right-0 h-0.5"
+            style="background: linear-gradient(90deg, transparent, hsl(200, 95%, 55%), hsl(280, 85%, 60%), hsl(320, 85%, 65%), transparent);">
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-content">
+        <div class="container card p-10 my-8 w-full mx-4 sm:mx-0">
+            <h1 class="text-4xl font-bold text-center mb-8 recipe-title">Recipes From What You Have</h1>
+
+            <!-- Input Section -->
+            <div class="space-y-5">
+                <div>
+                    <label for="text-input" class="block text-sm font-semibold mb-2"
+                        style="color: var(--color-text-primary);">Enter your ingredients:</label>
+                    <textarea id="text-input" class="w-full h-28 p-4 rounded-xl transition-all duration-300"
+                        style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--color-text-primary); font-size: 0.95rem;"
+                        placeholder="Example: chicken, onion, carrot, rice"></textarea>
+                </div>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-4">
+                    <div class="flex-1">
+                        <label for="file-input" class="block text-sm font-semibold mb-2"
+                            style="color: var(--color-text-primary);">Upload a photo of your food:</label>
+                        <div class="flex items-center gap-3">
+                            <input type="file" id="file-input" accept="image/*"
+                                class="flex-1 text-sm file:mr-4 file:py-2.5 file:px-5 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:cursor-pointer transition-all"
+                                style="color: var(--color-text-secondary); file:background: linear-gradient(135deg, hsl(200, 95%, 50%) 0%, hsl(280, 85%, 55%) 100%); file:color: white; file:shadow-lg;">
+                            <button id="delete-image-btn"
+                                class="hidden px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 hover:scale-105"
+                                style="background: linear-gradient(135deg, hsl(0, 85%, 55%) 0%, hsl(0, 75%, 45%) 100%); color: white; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                    <button id="find-recipes-btn"
+                        class="btn px-8 py-3.5 font-bold rounded-xl whitespace-nowrap text-white shadow-lg"
+                        style="background: linear-gradient(135deg, hsl(200, 95%, 50%) 0%, hsl(280, 85%, 55%) 100%); font-size: 1rem;">
+                        ✨ Find Recipes
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading & Results Section -->
+            <div id="loading" class="hidden flex justify-center items-center my-12">
+                <div class="loader"></div>
+            </div>
+
+            <div id="results" class="mt-10 space-y-6">
+                <!-- Results will be displayed here -->
+            </div>
+
+            <p id="error-message" class="mt-6 text-center font-semibold" style="color: hsl(0, 85%, 65%);"></p>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full mt-auto relative overflow-hidden"
+        style="background: linear-gradient(135deg, hsl(260, 50%, 10%) 0%, hsl(280, 45%, 15%) 100%); border-top: 1px solid rgba(255, 255, 255, 0.08);">
+        <div class="container mx-auto px-6 py-6 text-center relative z-10">
+            <p class="text-sm" style="color: hsl(0, 0%, 65%); font-weight: 500;">© 2026 Recipe Finder AI. All rights
+                reserved.</p>
+            <p class="text-xs mt-1" style="color: hsl(0, 0%, 50%);">Powered by AI ✨</p>
+        </div>
+        <!-- Decorative gradient line -->
+        <div class="absolute top-0 left-0 right-0 h-0.5"
+            style="background: linear-gradient(90deg, transparent, hsl(200, 95%, 55%), hsl(280, 85%, 60%), hsl(320, 85%, 65%), transparent);">
+        </div>
+    </footer>
+
+    <!-- Load configuration first, then main app logic -->
+    <script src="config/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

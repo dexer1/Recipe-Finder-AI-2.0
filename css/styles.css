@@ -1,0 +1,358 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --gradient-primary: linear-gradient(135deg, hsl(260, 85%, 25%) 0%, hsl(280, 75%, 35%) 50%, hsl(300, 70%, 45%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(200, 95%, 45%) 0%, hsl(280, 85%, 55%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(260, 20%, 15%) 0%, hsl(280, 25%, 20%) 100%);
+    --color-bg-dark: hsl(260, 30%, 8%);
+    --color-bg-darker: hsl(260, 35%, 5%);
+    --color-text-primary: hsl(0, 0%, 98%);
+    --color-text-secondary: hsl(0, 0%, 75%);
+    --color-accent-blue: hsl(200, 95%, 55%);
+    --color-accent-purple: hsl(280, 85%, 60%);
+    --color-accent-pink: hsl(320, 85%, 65%);
+    --shadow-glow: 0 0 40px rgba(138, 43, 226, 0.3);
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--color-bg-dark);
+    background-image:
+        radial-gradient(circle at 20% 30%, hsla(280, 85%, 35%, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, hsla(200, 95%, 45%, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, hsla(320, 85%, 45%, 0.08) 0%, transparent 70%);
+    background-attachment: fixed;
+    color: var(--color-text-primary);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 1rem;
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    box-shadow: var(--shadow-card);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5), var(--shadow-glow);
+    transform: translateY(-2px);
+}
+
+.btn {
+    position: relative;
+    overflow: hidden;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(138, 43, 226, 0.4);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.recipe-title {
+    font-family: 'Outfit', sans-serif;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.loader {
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top: 4px solid var(--color-accent-purple);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 0.8s linear infinite, pulse 2s ease-in-out infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.recipe-card {
+    background: var(--gradient-card);
+    border-left: 4px solid transparent;
+    border-image: var(--gradient-accent);
+    border-image-slice: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.recipe-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--gradient-accent);
+    opacity: 0.5;
+}
+
+.recipe-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    letter-spacing: -0.3px;
+}
+
+.recipe-card ul,
+.recipe-card ol {
+    margin-left: 1.5rem;
+    color: var(--color-text-secondary);
+}
+
+.recipe-card li {
+    margin-bottom: 0.5rem;
+}
+
+.recipe-card strong {
+    color: var(--color-text-primary);
+    font-weight: 600;
+}
+
+.recipe-card p {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+.warning-box {
+    border: 1px solid hsla(30, 95%, 55%, 0.4);
+    background: linear-gradient(135deg, hsla(30, 95%, 15%, 0.4) 0%, hsla(30, 95%, 20%, 0.3) 100%);
+    backdrop-filter: blur(10px);
+    padding: 1.25rem;
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: hsl(30, 95%, 75%);
+    box-shadow: 0 4px 16px rgba(255, 140, 0, 0.15);
+}
+
+.warning-box .font-semibold {
+    color: hsl(30, 95%, 85%);
+    font-weight: 600;
+}
+
+.health-score-section {
+    padding: 1.5rem 0 0.5rem;
+    margin-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.health-bar-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.health-bar-segment {
+    flex-grow: 1;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: white;
+    font-size: 0.75rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.health-bar-segment:hover {
+    filter: brightness(1.2);
+}
+
+.segment-A {
+    background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+}
+
+.segment-B {
+    background: linear-gradient(135deg, #22c55e 0%, #84cc16 100%);
+}
+
+.segment-C {
+    background: linear-gradient(135deg, #eab308 0%, #facc15 100%);
+}
+
+.segment-D {
+    background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+}
+
+.segment-E {
+    background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+}
+
+.segment-F {
+    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+}
+
+.segment-G {
+    background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+}
+
+.health-indicator-circle {
+    position: absolute;
+    top: -14px;
+    height: 28px;
+    width: 28px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+    border-radius: 50%;
+    border: 3px solid;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    transform: translateX(-50%);
+    transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 20px currentColor;
+}
+
+.nutrition-bar {
+    display: flex;
+    justify-content: space-around;
+    padding: 1.25rem 1rem;
+    margin-top: 1rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.nutrition-item {
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.nutrition-value {
+    font-weight: 800;
+    font-size: 1.5rem;
+    font-family: 'Outfit', sans-serif;
+    margin-top: 0.25rem;
+    display: block;
+    letter-spacing: -0.5px;
+}
+
+input[type="file"]::file-selector-button {
+    transition: all 0.3s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    transform: translateY(-1px);
+}
+
+textarea:focus,
+input:focus {
+    outline: none;
+    border-color: var(--color-accent-purple);
+    box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.2);
+}
+
+@media (max-width: 640px) {
+    .recipe-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .nutrition-value {
+        font-size: 1.25rem;
+    }
+}
